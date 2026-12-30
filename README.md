@@ -19,28 +19,41 @@ Because of that, **please skip fast, draft, "sport", or "ludicrous" print profil
 
 ---
 
-## 1. Dry Your PETG Filament Before Printing
+## 1. Material & Drying PETG Before Printing
 
-PETG is great for structural robot parts, but it is notorious for **absorbing moisture and stringing** if it isn't dry. Before starting this job:
+PETG is great for structural robot parts, but it needs dry filament and a clean setup to print strongly without stringing:
 
-- **Use fresh, good-brand PETG only.** Please don't use PLA (it snaps suddenly under shock loads and softens near motors) or unknown recycled blends.
-- **Dry the spool first:** Even a newly opened vacuum-sealed roll of PETG often arrives slightly damp, especially in humid weather. Wet PETG causes heavy stringing, oozed blobs inside bearing seats and gear teeth, popping noises during extrusion, messy overhangs, and weak layer adhesion.
-- **Drying target:** **60–65 °C for 4–6 hours** in a filament dryer or food dehydrator. If you have a dry box or active dryer you can print straight out of, even better.
-- **Keeping holes and gear teeth string-free:** Pair dry filament with tuned retraction, wipe any PETG buildup off the nozzle tip before long prints, and turn on **Avoid crossing walls / perimeters** (combing) in your slicer so travel moves stay inside the part instead of dragging cobwebs across screw holes, bearing pockets, or gear teeth.
+- **Use fresh, good-brand PETG only.** Please don't substitute PLA (it snaps suddenly under shock loads and softens near warm motors) or unknown recycled blends.
+- **Dry the spool before starting:** PETG absorbs moisture from the air very quickly. Even a brand-new vacuum-sealed roll often arrives slightly damp, especially in humid weather. Wet PETG causes heavy stringing, oozed blobs inside bearing pockets and gear teeth, popping noises during extrusion, rough overhangs, and noticeably weaker layer bonding.
+- **Drying target:** **60–65 °C for 4–6 hours** in a filament dryer or food dehydrator, and ideally print straight out of a dry box or active dryer.
+- **Keeping holes and gear teeth string-free:** Along with dry filament, wipe any PETG buildup off the nozzle tip before long prints and enable **Avoid crossing walls / perimeters** (combing) in your slicer so travel moves stay inside the part instead of dragging cobwebs across screw holes, bearing seats, or gear teeth.
 
 ---
 
-## 2. Print the Bearing Fit Test Plate First (`0_test_first`)
+## 2. Used to Printing PLA? Key Adjustments for PETG
 
-Before running the full batch, please print **[`0_test_first/TEST-BEARING_x1.stl`](0_test_first/TEST-BEARING_x1.stl)** (about 22 g) using the **exact same PETG spool, nozzle, and profile** you plan to use for everything else.
+Many print shops run PLA every day, and PETG behaves differently enough that normal PLA habits can quietly ruin a structural PETG print. If you already print PETG regularly, you know the drill. If you're switching over from a PLA workflow for this job, please make sure these adjustments are dialed in:
+
+- **Turn the part cooling fan way down (`30–50%`, not `100%`):** PLA loves `100%` cooling fan, but running full fan on PETG makes parts look neat outside while destroying layer-to-layer fusion so they snap under load. Only ramp the fan up (`80–100%`) for bridges and support interfaces.
+- **Don't squish the first layer like PLA:** PLA likes a tight, squished first layer. PETG is sticky, so running the nozzle too close makes it curl onto the nozzle tip and drop charred globs onto the print later (and creates heavy elephant's foot). Raise your Z-offset slightly (roughly **`+0.03` to `+0.05 mm`** higher than PLA) so the first layer lays down smoothly without plowing.
+- **Protect smooth beds and let parts cool:** Unlike PLA, hot PETG can bond permanently to bare glass or smooth PEI and rip chunks out of the bed. Use **textured PEI**, or apply a thin coat of **glue stick** on smooth PEI/glass as a release barrier, and wait for the bed to cool before removing flat parts so they don't bend while warm.
+- **Give supports extra clearance:** PLA supports snap off at `0.15–0.20 mm` Z-gap, while PETG welds itself to supports at PLA gaps and scars mating surfaces. Use **`0.25 mm` top/bottom Z-distance**, **`0.8 mm` XY-distance**, 2 interface layers, and **100% fan on support interfaces**.
+- **Slow down and keep retraction gentle:** PETG flows thicker and stickier than PLA. Slowing outer walls to `~35 mm/s` prevents under-extrusion and keeps bores round, and avoiding overly long or aggressive retraction helps prevent heat-creep clogs in the hotend.
+- **Hotend check & honesty upfront:** Make sure your printer comfortably holds **`240–245 °C`** cleanly for multi-hour runs (an all-metal or well-maintained hotend). We'll verify layer bonding, stringing, and fit together on the small `22 g` test plate first. If your shop mainly handles PLA and isn't set up for PETG right now, just let us know upfront, no problem at all!
+
+---
+
+## 3. Print the Bearing Fit Test Plate First (`0_test_first`)
+
+Before running the full batch, please print **[`0_test_first/TEST-BEARING_x1.stl`](0_test_first/TEST-BEARING_x1.stl)** (about 22 g) using the **exact same dried PETG spool, nozzle, and profile** you plan to use for everything else.
 
 - It has test pockets for all four ball-bearing sizes used in the robot (`683`, `623`, `688`, `608`), with three tightness steps marked **`-`**, **`0`**, and **`+`** (`-0.1 / 0 / +0.1 mm` on the diameter).
 - **Please leave the 6 tiny ribs inside every bearing hole intact.** Every bearing bore in our design has six small crush ribs molded around the inside wall. They are intentional: they grip the bearing firmly with a thumb push (no glue needed) and stop it from wobbling or spinning loose. Don't sand, drill, or scrape them out.
-- Once the test plate is off the bed, we'll test-fit our bearings in it and confirm with you before you start the full batch. That keeps everyone from burning filament on parts that turn out too tight or too loose.
+- Once the test plate is off the bed, send us a quick close-up photo and let us test-fit our bearings in it before starting the full batch. That keeps everyone from burning filament on parts that turn out too tight, too loose, or under-bonded.
 
 ---
 
-## 3. Recommended Print Settings (Tested Baseline)
+## 4. Recommended Print Settings (Tested Baseline)
 
 Unless a part in the tables below calls for finer layers or solid infill, please use these settings as your baseline. Treat the wall counts and infill percentages as **minimums**: a little stronger is always welcome, lighter is not.
 
@@ -52,7 +65,7 @@ Unless a part in the tables below calls for finer layers or solid infill, please
 | **Top / Bottom layers** | **`5 top / 5 bottom`** minimum | Keeps flat mounting faces stiff under bolt tension |
 | **Infill** | **`40–50% gyroid`** structural, **`100% solid`** gears/racks/spacers/thin fork rails, `25–30%` light covers | Gyroid gives even strength in all directions without weak planes |
 | **Nozzle & Bed temp** | **`240–245 °C` nozzle**, **`75–80 °C` bed** | Hot enough for solid PETG inter-layer fusion without burning |
-| **Build plate** | Textured PEI (or smooth PEI / glass **with** glue stick or release agent) | PETG can bond permanently to bare smooth PEI or glass |
+| **Build plate & Z-offset** | Textured PEI (or smooth PEI / glass **with** glue stick); Z-offset `+0.03–0.05 mm` above PLA | Prevents nozzle blobs and stops PETG from welding permanently to smooth beds |
 | **Part cooling & room air** | **`30–50%` fan** (`80–100%` only on bridges & support interfaces); avoid cold AC draughts | Too much fan or cold air weakens layer fusion and lifts corners |
 | **Print speeds & accel** | Outer wall **`~35 mm/s`**, inner **`~55 mm/s`**, infill **`~70 mm/s`**, top **`~40 mm/s`**, first layer **`20 mm/s`**, overhangs/bridges **`25 mm/s`**, accel **`~1800 mm/s²`** | Slower extrusion gives PETG time to bond and keeps holes & gears accurate |
 | **Flow & Elephant-foot comp** | Calibrated flow (`20 mm` cube = `20.0 ± 0.1 mm`) + **`0.15 mm` elephant-foot compensation** | Stops bottom-layer squish from binding gear teeth, holes, or rail grooves |
@@ -62,7 +75,7 @@ Unless a part in the tables below calls for finer layers or solid infill, please
 
 ---
 
-## 4. Watch-Outs on Specific Parts
+## 5. Watch-Outs on Specific Parts
 
 A few parts in this package are worth checking closely before you slice:
 
@@ -74,7 +87,7 @@ A few parts in this package are worth checking closely before you slice:
 
 ---
 
-## 5. Finishing, Packing & Quick Quality Check
+## 6. Finishing, Packing & Quick Quality Check
 
 - **One solid piece per file:** Please don't split parts, glue broken pieces back together, or patch cracks.
 - **Please don't drill, sand, ream, or heat-fix tight holes or bearing ribs.** If a bore or rail feels tight on the test plate or first piece, just tell us and we'll adjust the CAD file instead of weakening the part.
