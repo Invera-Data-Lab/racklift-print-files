@@ -1,65 +1,110 @@
-# RackLift5: 3D print files
+# RackLift v5: 3D Print Package
 
-All 3D-printed parts of the RackLift5 rack-climbing robot: **57 different parts, 91 pieces, about 2.0 kg of PETG** (estimate).
+Hi! Thanks for taking a look at our print files. We're **Invera Data Lab**, a student robotics team from the Department of Physics, University of Colombo. We're building **RackLift v5**, an autonomous warehouse robot that climbs vertical aluminum rails and carries real loads on a small cantilevered forklift.
 
-For a price quote: [`print_list.csv`](print_list.csv) has every file, quantity, size and setting.
+This repo has every 3D-printed part of the robot: **57 unique parts, 91 pieces total, roughly 2.1 kg of PETG** (net part weight estimate, not counting brims, supports, or purge).
 
-## What matters most: strong, durable, no slack
+- **For a quote or batch setup:** [`print_list.csv`](print_list.csv) lists every file, quantity, bounding box, estimated weight, orientation, and setting in one spreadsheet.
+- **Units & quantities:** All STLs are in **millimetres** (print at **100% scale**, please don't resize). The `_x2` or `_x4` at the end of a filename is the number of pieces we need.
+- **Part numbers:** Most parts have their ID engraved right onto the model (like `P01-B01` or `R46A-B01`), so it's easy to tell pieces apart after printing.
+- **Questions while slicing?** If anything looks odd in your slicer (an overhang, a tight clearance, or a bed-fit question), please message us before hitting print. We'd always rather check first than waste your filament and machine time.
 
-These are working parts of a robot that climbs a rack and carries a load. They are not display models.
+---
 
-**Strong and durable**
+## Please Read First: Strength & Durability Over Speed
 
-- Use new, **dry PETG** of a good brand. No PLA, no recycled or mixed filament.
-- The walls and infill in the table are the **minimum**. More is fine, less is not.
-- Layers must bond well: 240-245 C nozzle, 30-50 % fan, no cold draught. A part that splits between layers cannot be used.
-- Keep the given orientation: it puts the layers in the strong direction.
-- One solid piece: please do not cut parts, glue them or repair cracks.
+These are working, **load-bearing mechanical parts**, not display models. When the robot climbs, these housings, gears, brackets, and fork tines carry the full weight of the robot plus payload, handle continuous motor torque and gear load, and sit close to warm motors and electronics.
 
-**No slack (no loose fits)**
+Because of that, **please skip fast, draft, "sport", or "ludicrous" print profiles.** High-speed PETG prints often look smooth on the outside, but pushing speed too high or blasting too much cooling fan stops the layers from fusing properly. Once a rushed part sees real climbing or lifting loads, it will crack or split right along the layer lines. Printing slower and hot enough for solid layer bonding is what makes these parts actually survive.
 
-- Accuracy matters more than speed. Outer walls about 35 mm/s, seams away from holes, gear teeth and sliding faces.
-- Calibrate flow and elephant-foot compensation first. A 20 mm test cube should measure 20.0 mm +-0.1.
-- Bearings must need a firm push by thumb and must not wobble or turn in their hole. Check this with the test plate.
-- Print matching parts on the same printer with the same filament: R47 / R48 / R50 / R51 / R52 / R57 (they slide in each other), all gears and all racks.
-- Do not sand, drill or heat the parts to make them fit. Tell us instead, and we change the file.
+---
 
-**Please do not deliver parts with** warped faces, gaps between walls, missing layers, stringing in holes or broken ribs.
+## 1. Dry Your PETG Filament Before Printing
 
-## Please read before printing
+PETG is great for structural robot parts, but it is notorious for **absorbing moisture and stringing** if it isn't dry. Before starting this job:
 
-- **Material: PETG.** Units are **millimetres**. Print at 100 % scale, do not resize.
-- `_x2` in a file name = print 2 pieces.
-- **Print `0_test_first` first.** Our ball bearings are pushed into it to check the hole size of the printer.
-- Bearing holes have six small ribs inside. They are wanted: please do not remove, sand or drill them.
-- Holes and sliding faces must be clean, with no support marks.
-- Default: 0.2 mm layers, 4 walls, 5 top / 5 bottom layers, 40 % gyroid, 5 mm brim, tree supports from the build plate only. The table has the exceptions.
-- Gears and racks: flat on the bed, 100 % infill, no fuzzy skin.
-- Where no orientation is given: largest flat face down, chosen so that bearing holes and sliding faces get no supports.
-- The engraved text (such as `P01-B01`) is the part number. Please keep the pieces sorted by it.
+- **Use fresh, good-brand PETG only.** Please don't use PLA (it snaps suddenly under shock loads and softens near motors) or unknown recycled blends.
+- **Dry the spool first:** Even a newly opened vacuum-sealed roll of PETG often arrives slightly damp, especially in humid weather. Wet PETG causes heavy stringing, oozed blobs inside bearing seats and gear teeth, popping noises during extrusion, messy overhangs, and weak layer adhesion.
+- **Drying target:** **60–65 °C for 4–6 hours** in a filament dryer or food dehydrator. If you have a dry box or active dryer you can print straight out of, even better.
+- **Keeping holes and gear teeth string-free:** Pair dry filament with tuned retraction, wipe any PETG buildup off the nozzle tip before long prints, and turn on **Avoid crossing walls / perimeters** (combing) in your slicer so travel moves stay inside the part instead of dragging cobwebs across screw holes, bearing pockets, or gear teeth.
+
+---
+
+## 2. Print the Bearing Fit Test Plate First (`0_test_first`)
+
+Before running the full batch, please print **[`0_test_first/TEST-BEARING_x1.stl`](0_test_first/TEST-BEARING_x1.stl)** (about 22 g) using the **exact same PETG spool, nozzle, and profile** you plan to use for everything else.
+
+- It has test pockets for all four ball-bearing sizes used in the robot (`683`, `623`, `688`, `608`), with three tightness steps marked **`-`**, **`0`**, and **`+`** (`-0.1 / 0 / +0.1 mm` on the diameter).
+- **Please leave the 6 tiny ribs inside every bearing hole intact.** Every bearing bore in our design has six small crush ribs molded around the inside wall. They are intentional: they grip the bearing firmly with a thumb push (no glue needed) and stop it from wobbling or spinning loose. Don't sand, drill, or scrape them out.
+- Once the test plate is off the bed, we'll test-fit our bearings in it and confirm with you before you start the full batch. That keeps everyone from burning filament on parts that turn out too tight or too loose.
+
+---
+
+## 3. Recommended Print Settings (Tested Baseline)
+
+Unless a part in the tables below calls for finer layers or solid infill, please use these settings as your baseline. Treat the wall counts and infill percentages as **minimums**: a little stronger is always welcome, lighter is not.
+
+| Setting | Recommended Value | Why it matters |
+|---|---|---|
+| **Nozzle** | `0.4 mm` | Matches our gear tooth profiles, crush ribs, and wall thicknesses |
+| **Layer height** | **`0.20 mm`** default (`0.15 mm` or `0.12–0.15 mm` where noted) | Strong bonding with clean detail; please avoid `0.28 mm` draft layers |
+| **Walls / Perimeters** | **`4 walls` minimum** (`5 walls` on `R50`, `R51`, `R52`, `R57`) | Walls carry most of the bending, torsion, and screw-clamping loads |
+| **Top / Bottom layers** | **`5 top / 5 bottom`** minimum | Keeps flat mounting faces stiff under bolt tension |
+| **Infill** | **`40–50% gyroid`** structural, **`100% solid`** gears/racks/spacers/thin fork rails, `25–30%` light covers | Gyroid gives even strength in all directions without weak planes |
+| **Nozzle & Bed temp** | **`240–245 °C` nozzle**, **`75–80 °C` bed** | Hot enough for solid PETG inter-layer fusion without burning |
+| **Build plate** | Textured PEI (or smooth PEI / glass **with** glue stick or release agent) | PETG can bond permanently to bare smooth PEI or glass |
+| **Part cooling & room air** | **`30–50%` fan** (`80–100%` only on bridges & support interfaces); avoid cold AC draughts | Too much fan or cold air weakens layer fusion and lifts corners |
+| **Print speeds & accel** | Outer wall **`~35 mm/s`**, inner **`~55 mm/s`**, infill **`~70 mm/s`**, top **`~40 mm/s`**, first layer **`20 mm/s`**, overhangs/bridges **`25 mm/s`**, accel **`~1800 mm/s²`** | Slower extrusion gives PETG time to bond and keeps holes & gears accurate |
+| **Flow & Elephant-foot comp** | Calibrated flow (`20 mm` cube = `20.0 ± 0.1 mm`) + **`0.15 mm` elephant-foot compensation** | Stops bottom-layer squish from binding gear teeth, holes, or rail grooves |
+| **Brim** | **`5 mm` outer brim** (especially on tall pods, narrow racks, and gears) | Keeps corners flat and prevents warping on longer runs |
+| **Supports** | **Organic / tree supports, build plate only** (`~40°` threshold, `0.25 mm` Z-gap, `0.8 mm` XY-gap, 2 interface layers) | Breaks away cleanly; keep supports out of bearing holes and sliding grooves |
+| **Z-seam & Surface** | Place seam on a non-mating outer corner; **fuzzy skin OFF** everywhere | Keeps bearing seats, gear teeth, and sliding tracks smooth |
+
+---
+
+## 4. Watch-Outs on Specific Parts
+
+A few parts in this package are worth checking closely before you slice:
+
+1. **Long fork tines (`R51` & `R52`, 272 mm long):** Each blade is `272 × 12 × 8 mm`. On a standard **220 × 220 mm bed**, rotate them **45° diagonally** and they fit flat as one continuous solid piece with room to spare (you can even fit `R51` and `R52` side-by-side in one run). On a 300+ mm bed they fit straight. **Please never cut and glue them**, as they carry cantilevered payload.
+2. **Gears (`P05`, `P06`, `P11`, `R54`, `R55`):** Print every gear **flat on the bed** at **100% infill** with slow outer walls and zero stringing between teeth. Quick heads-up: **`P06` and the small retainer `RET` stand upright in the raw STL**, so lay them flat before slicing so the teeth print in XY.
+3. **Rack strips (`XP-RCK` and all `RK-*` parts):** Print **flat on the bed with the teeth facing up (`+Z`)** at **`0.12–0.15 mm` layers** and **100% infill**. Since the tooth slopes are built up vertically in Z, finer layers keep the teeth smooth so the climb pinion meshes cleanly without chattering.
+4. **Sliding forklift assembly (`R47`, `R48`, `R50`, `R51`, `R52`, `R57-LEFT`, `R57-RIGHT`):** These seven parts interlock and slide along tight 55° linear rails. Please print the whole group on the **same printer, same PETG roll, and same flow + 0.15 mm elephant-foot setup**, and do the same for all meshing gears and racks so tolerances match across parts.
+5. **Orientations:** Please follow the orientation listed in the tables below. Each one puts the layer lines in the strong load direction and keeps bearing bores clean. Where no orientation is listed, put the largest flat face on the bed and double-check that bearing pockets and sliding channels stay free of supports.
+
+---
+
+## 5. Finishing, Packing & Quick Quality Check
+
+- **One solid piece per file:** Please don't split parts, glue broken pieces back together, or patch cracks.
+- **Please don't drill, sand, ream, or heat-fix tight holes or bearing ribs.** If a bore or rail feels tight on the test plate or first piece, just tell us and we'll adjust the CAD file instead of weakening the part.
+- **Clean-up & sorting:** Trim brims cleanly, remove tree supports without gouging mating faces, pull out any stray wisps from holes or gear teeth, and pack finished pieces grouped by folder or their engraved part ID.
+- **Quick check before handover:** Flat bases (no warped corners), solid walls with no under-extrusion gaps or layer splitting, crisp gear teeth and sliding grooves, and all 6 internal bearing ribs intact.
+
+---
 
 ## Test plate (`0_test_first`)
 
 | ID | Pieces | Size (mm) | g each | Settings | Orientation | Part |
 |---|---|---|---|---|---|---|
-| [TEST-BEARING](0_test_first/TEST-BEARING_x1.stl) | **1** | 92 x 83 x 5 | 22 | PETG · 0.2mm · 4 walls · 40% gyroid |  | Bearing fit test plate (print first) |
+| [TEST-BEARING](0_test_first/TEST-BEARING_x1.stl) | **1** | 92 x 83 x 5 | 22 | PETG · 0.2mm · 4 walls · 40% gyroid | flat (text facing up) | Bearing fit test plate (print first) |
 
 ## Swivel legs (`1_legs`)
 
 | ID | Pieces | Size (mm) | g each | Settings | Orientation | Part |
 |---|---|---|---|---|---|---|
 | [P01](1_legs/P01_x2.stl) | **2** | 105 x 88 x 67 | 47 | PETG · 0.2mm · 4 walls · 40% gyroid · Tree supports · 5 mm brim | deck down, tree supports | Swivel Carriage Pod (40T gear is now P11) |
-| [P11](1_legs/P11_x2.stl) | **2** | 52 x 52 x 8 | 7 | PETG · 0.2mm · 4 walls · 40% gyroid · 5 mm brim · no supports | flat | 40T Swivel Gear (separate print) |
-| [P01-RET](1_legs/P01-RET_x2.stl) | **2** | 22 x 22 x 6 | 2 | PETG · 0.2mm · 100% infill (~4 min print) |  | Bottom 608ZZ Retaining & Sealing Ring (Ø21.8 × Ø14.0 × 5.9 mm) |
-| [P02](1_legs/P02_x2.stl) | **2** | 88 x 50 x 35 | 22 | PETG · 0.2mm · 4 walls · 40% gyroid | back face down | Motor Can Cap (Removable +Y) |
+| [P11](1_legs/P11_x2.stl) | **2** | 52 x 52 x 8 | 12 | PETG · 0.2mm · 4 walls · 100% infill · 5 mm brim · no supports | flat (engraved face up) | 40T Swivel Gear (separate print) |
+| [P01-RET](1_legs/P01-RET_x2.stl) | **2** | 22 x 22 x 6 | 2 | PETG · 0.2mm · 100% infill |  | Bottom 608ZZ Retaining & Sealing Ring (Ø21.8 × Ø14.0 × 5.9 mm) |
+| [P02](1_legs/P02_x2.stl) | **2** | 88 x 50 x 35 | 22 | PETG · 0.2mm · 4 walls · 40% gyroid | flat back face down | Motor Can Cap (Removable +Y) |
 | [P03](1_legs/P03_x2.stl) | **2** | 52 x 26 x 24 | 8 | PETG · 0.2mm · 4 walls · 40% gyroid | front plate down | Pinion Cover (623ZZ Outboard Housing) |
 | [P04](1_legs/P04_x2.stl) | **2** | 89 x 55 x 38 | 61 | PETG · 0.2mm · 4 walls · 40% gyroid | top plate down | Fixed Body Mount (Servo Cage + Top M8 Boss) |
 | [P04-SP1](1_legs/P04-SP1_x2.stl) | **2** | 12 x 12 x 12 | 1 | PETG · 0.15mm · 100% infill |  | Swivel Axle Bottom Spacer (Ø12 OD × Ø8.10 ID × 12.0 mm) |
 | [P04-SP2](1_legs/P04-SP2_x2.stl) | **2** | 12 x 12 x 4 | 0 | PETG · 0.15mm · 100% infill |  | Swivel Axle Middle Spacer (Ø12 OD × Ø8.10 ID × 4.5 mm) |
 | [P04-SP3](1_legs/P04-SP3_x2.stl) | **2** | 12 x 12 x 2 | 0 | PETG · 0.15mm · 100% infill |  | Swivel Axle Top Spacer (Ø12 OD × Ø8.10 ID × 1.5 mm) |
 | [P05](1_legs/P05_x2.stl) | **2** | 27 x 27 x 8 | 4 | PETG · 0.15mm · 100% infill | flat | 20T Swivel Servo Gear |
-| [P06](1_legs/P06_x2.stl) | **2** | 24 x 24 x 10 | 3 | PETG · 0.15mm · 100% infill | flat | 14T Climb Pinion Gear |
-| [RET](1_legs/RET_x2.stl) | **2** | 10 x 10 x 3 | 0 | PETG · 0.15mm · 100% infill | flat | Pinion Shaft Retainer Collar |
+| [P06](1_legs/P06_x2.stl) | **2** | 24 x 24 x 10 | 3 | PETG · 0.15mm · 100% infill | flat (lay flat from upright STL) | 14T Climb Pinion Gear |
+| [RET](1_legs/RET_x2.stl) | **2** | 10 x 10 x 3 | 0 | PETG · 0.15mm · 100% infill | flat (lay flat from upright STL) | Pinion Shaft Retainer Collar |
 | [P08-UP](1_legs/P08-UP_x1.stl) | **1** | 35 x 30 x 28 | 8 | PETG · 0.15-0.2mm · 4 walls |  | Crossing 49E Hall Sensor Bracket, upper leg H1 |
 | [P08-LO](1_legs/P08-LO_x1.stl) | **1** | 35 x 30 x 28 | 8 | PETG · 0.15-0.2mm · 4 walls |  | Crossing 49E Hall Sensor Bracket, lower leg H2 (mirrored) |
 | [XP-LCM](1_legs/XP-LCM_x4.stl) | **4** | 37 x 28 x 25 | 8 | PETG · 4 walls · 50% gyroid |  | Pod Center-Presence Deadbolt Trigger Cam (20° Ramps) |
@@ -70,17 +115,17 @@ These are working parts of a robot that climbs a rack and carries a load. They a
 |---|---|---|---|---|---|---|
 | [R46A](2_forklift/R46A_x1.stl) | **1** | 180 x 175 x 32 | 240 | PETG · 0.2mm · 4 walls · 40% gyroid |  | Front Forklift Sloped Deck, Skid Channels & 7mm Stop Wall |
 | [R46B](2_forklift/R46B_x1.stl) | **1** | 105 x 97 x 47 | 165 | PETG · 0.2mm · 4 walls · 40% gyroid |  | Bolt-On Rear 17HS4401 Motor, KP08 & Rack-Tail Housing |
-| [R47](2_forklift/R47_x1.stl) | **1** | 167 x 46 x 8 | 15 | PETG · 0.2mm · 4 walls · 40% gyroid |  | Fixed Base Guide Rail + Solid Rack (Left) |
-| [R48](2_forklift/R48_x1.stl) | **1** | 167 x 46 x 8 | 15 | PETG · 0.2mm · 4 walls · 40% gyroid |  | Fixed Base Guide Rail + Solid Rack (Right) |
-| [R50](2_forklift/R50_x1.stl) | **1** | 162 x 107 x 14 | 24 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot compensation 0.15mm |  | Stage-1 55° MGN Linear-Rail H-Carriage (+120 mm) |
-| [R51](2_forklift/R51_x1.stl) | **1** | 272 x 12 x 8 | 14 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot compensation 0.15mm |  | Stage-2 Fork Tine + 55° MGN Carriage & Tail Hook (L) |
-| [R52](2_forklift/R52_x1.stl) | **1** | 272 x 12 x 8 | 14 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot compensation 0.15mm |  | Stage-2 Fork Tine + 55° MGN Carriage & Tail Hook (R) |
+| [R47](2_forklift/R47_x1.stl) | **1** | 167 x 46 x 8 | 24 | PETG · 0.2mm · 4 walls · 100% infill | flat | Fixed Base Guide Rail + Solid Rack (Left) |
+| [R48](2_forklift/R48_x1.stl) | **1** | 167 x 46 x 8 | 24 | PETG · 0.2mm · 4 walls · 100% infill | flat | Fixed Base Guide Rail + Solid Rack (Right) |
+| [R50](2_forklift/R50_x1.stl) | **1** | 162 x 107 x 14 | 24 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot comp 0.15mm |  | Stage-1 55° MGN Linear-Rail H-Carriage (+120 mm) |
+| [R51](2_forklift/R51_x1.stl) | **1** | 272 x 12 x 8 | 14 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot comp 0.15mm | flat (45° diagonal on 220×220 bed) | Stage-2 Fork Tine + 55° MGN Carriage & Tail Hook (L) |
+| [R52](2_forklift/R52_x1.stl) | **1** | 272 x 12 x 8 | 14 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot comp 0.15mm | flat (45° diagonal on 220×220 bed) | Stage-2 Fork Tine + 55° MGN Carriage & Tail Hook (R) |
 | [R53](2_forklift/R53_x1.stl) | **1** | 78 x 72 x 19 | 38 | PETG · 0.2mm · 4 walls · 40% gyroid |  | Removable Under-Tray Rear Cantilever Tie Plate |
 | [R54](2_forklift/R54_x1.stl) | **1** | 18 x 18 x 3 | 1 | PETG · 0.15-0.2mm · 100% infill | flat | 16T MOD=1.0 Spur Pinion (Left, 683ZZ Hub) |
 | [R55](2_forklift/R55_x1.stl) | **1** | 18 x 18 x 3 | 1 | PETG · 0.15-0.2mm · 100% infill | flat | 16T MOD=1.0 Spur Pinion (Right, 683ZZ Hub) |
 | [R56](2_forklift/R56_x1.stl) | **1** | 109 x 101 x 13 | 39 | PETG · 0.2mm · 4 walls · 40% gyroid |  | Screwed Top Motor & Fork-Tail Enclosure + Seam Bridge Lid |
-| [R57-LEFT](2_forklift/R57-LEFT_x1.stl) | **1** | 167 x 8 x 6 | 9 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot compensation 0.15mm |  | Screwed 55° MGN/T-Slot Linear Hold-Down Guide Rails |
-| [R57-RIGHT](2_forklift/R57-RIGHT_x1.stl) | **1** | 167 x 8 x 6 | 9 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot compensation 0.15mm |  | Screwed 55° MGN/T-Slot Linear Hold-Down Guide Rails |
+| [R57-LEFT](2_forklift/R57-LEFT_x1.stl) | **1** | 167 x 8 x 6 | 9 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot comp 0.15mm |  | Screwed 55° MGN/T-Slot Linear Hold-Down Guide Rails |
+| [R57-RIGHT](2_forklift/R57-RIGHT_x1.stl) | **1** | 167 x 8 x 6 | 9 | PETG · 0.15mm · 5 walls · 100% infill · elephant-foot comp 0.15mm |  | Screwed 55° MGN/T-Slot Linear Hold-Down Guide Rails |
 | [R58](2_forklift/R58_x1.stl) | **1** | 174 x 81 x 22 | 37 | PETG · 0.2mm · 4 walls · 100% infill |  | 1-Piece Center-Bay Overhead Shroud + Integrated 688ZZ Arch & Full Front L-Apron |
 
 ## Body, covers, electronics cases (`3_body_and_covers`)
@@ -108,15 +153,14 @@ These are working parts of a robot that climbs a rack and carries a load. They a
 
 | ID | Pieces | Size (mm) | g each | Settings | Orientation | Part |
 |---|---|---|---|---|---|---|
-| [XP-RCK](4_rails_and_crossings/XP-RCK_x4.stl) | **4** | 169 x 10 x 5 | 6 | PETG · 0.15mm · 100% infill |  | Turntable Movable Rack Segment |
+| [XP-RCK](4_rails_and_crossings/XP-RCK_x4.stl) | **4** | 169 x 10 x 5 | 6 | PETG · 0.15mm · 100% infill | flat, teeth up (+Z) | Turntable Movable Rack Segment |
 | [XP-LBK](4_rails_and_crossings/XP-LBK_x4.stl) | **4** | 66 x 57 x 12 | 4 | PETG · 4 walls · 50% gyroid |  | Crossing Center-Presence Deadbolt Guide & Anti-Wobble Bracket |
 | [XP-LRC](4_rails_and_crossings/XP-LRC_x4.stl) | **4** | 45 x 44 x 16 | 2 | PETG · 4 walls · 100% infill |  | Crossing Center-Presence Seesaw Rocker Lever (1:1.33) |
-| [RK-VMB](4_rails_and_crossings/RK-VMB_x2.stl) | **2** | 70 x 10 x 5 | 2 | PETG · 0.12-0.15mm · 100% infill · Flat teeth +Z |  | In-Slot Rack: Vertical Middle Bridge (69.69 mm) |
-| [RK-VUP-1](4_rails_and_crossings/RK-VUP-1_x2.stl) | **2** | 169 x 10 x 5 | 6 | PETG · 0.12-0.15mm · 100% infill · Flat teeth +Z |  | In-Slot Rack: Vertical Climb Start (169.05 mm) |
-| [RK-VUP-2](4_rails_and_crossings/RK-VUP-2_x4.stl) | **4** | 169 x 10 x 5 | 6 | PETG · 0.12-0.15mm · 100% infill · Flat teeth +Z |  | In-Slot Rack: Vertical Climb 36P Mid Strip (169.45 mm) |
-| [RK-VUP-3](4_rails_and_crossings/RK-VUP-3_x2.stl) | **2** | 156 x 10 x 5 | 5 | PETG · 0.12-0.15mm · 100% infill · Flat teeth +Z |  | In-Slot Rack: Vertical Climb Top Cap (155.81 mm) |
-| [RK-HL](4_rails_and_crossings/RK-HL_x2.stl) | **2** | 95 x 10 x 5 | 3 | PETG · 0.12-0.15mm · 100% infill · Flat teeth +Z |  | In-Slot Rack: Horizontal Left Approach Tail (94.68 mm) |
-| [RK-HB](4_rails_and_crossings/RK-HB_x2.stl) | **2** | 187 x 10 x 5 | 6 | PETG · 0.12-0.15mm · 100% infill · Flat teeth +Z |  | In-Slot Rack: Horizontal Bay-to-Bay Span (187.50 mm) |
-| [RK-HR-1](4_rails_and_crossings/RK-HR-1_x2.stl) | **2** | 131 x 10 x 5 | 4 | PETG · 0.12-0.15mm · 100% infill · Flat teeth +Z |  | In-Slot Rack: Horizontal Right Overhang 1/2 (131.35 mm) |
-| [RK-HR-2](4_rails_and_crossings/RK-HR-2_x2.stl) | **2** | 133 x 10 x 5 | 4 | PETG · 0.12-0.15mm · 100% infill · Flat teeth +Z |  | In-Slot Rack: Horizontal Right Overhang 2/2 (133.13 mm) |
-
+| [RK-VMB](4_rails_and_crossings/RK-VMB_x2.stl) | **2** | 70 x 10 x 5 | 2 | PETG · 0.12-0.15mm · 100% infill | flat, teeth up (+Z) | In-Slot Rack: Vertical Middle Bridge (69.69 mm) |
+| [RK-VUP-1](4_rails_and_crossings/RK-VUP-1_x2.stl) | **2** | 169 x 10 x 5 | 6 | PETG · 0.12-0.15mm · 100% infill | flat, teeth up (+Z) | In-Slot Rack: Vertical Climb Start (169.05 mm) |
+| [RK-VUP-2](4_rails_and_crossings/RK-VUP-2_x4.stl) | **4** | 169 x 10 x 5 | 6 | PETG · 0.12-0.15mm · 100% infill | flat, teeth up (+Z) | In-Slot Rack: Vertical Climb 36P Mid Strip (169.45 mm) |
+| [RK-VUP-3](4_rails_and_crossings/RK-VUP-3_x2.stl) | **2** | 156 x 10 x 5 | 5 | PETG · 0.12-0.15mm · 100% infill | flat, teeth up (+Z) | In-Slot Rack: Vertical Climb Top Cap (155.81 mm) |
+| [RK-HL](4_rails_and_crossings/RK-HL_x2.stl) | **2** | 95 x 10 x 5 | 3 | PETG · 0.12-0.15mm · 100% infill | flat, teeth up (+Z) | In-Slot Rack: Horizontal Left Approach Tail (94.68 mm) |
+| [RK-HB](4_rails_and_crossings/RK-HB_x2.stl) | **2** | 187 x 10 x 5 | 6 | PETG · 0.12-0.15mm · 100% infill | flat, teeth up (+Z) | In-Slot Rack: Horizontal Bay-to-Bay Span (187.50 mm) |
+| [RK-HR-1](4_rails_and_crossings/RK-HR-1_x2.stl) | **2** | 131 x 10 x 5 | 4 | PETG · 0.12-0.15mm · 100% infill | flat, teeth up (+Z) | In-Slot Rack: Horizontal Right Overhang 1/2 (131.35 mm) |
+| [RK-HR-2](4_rails_and_crossings/RK-HR-2_x2.stl) | **2** | 133 x 10 x 5 | 4 | PETG · 0.12-0.15mm · 100% infill | flat, teeth up (+Z) | In-Slot Rack: Horizontal Right Overhang 2/2 (133.13 mm) |
